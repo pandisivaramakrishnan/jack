@@ -1,0 +1,6 @@
+includes/database.php
+includes/app_config.php
+uploads/lost/*
+uploads/found/*
+!uploads/lost/.gitkeep
+!uploads/found/.gitkeep

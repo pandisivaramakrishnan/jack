@@ -1,0 +1,7 @@
+<?php
+$pageTitle='Campus QR code';require_once __DIR__.'/../includes/header.php';
+if(!is_logged_in()||($_SESSION['role']??'')!=='admin'){header('Location: '.base_url('login.php'));exit;}
+$url=base_url('index.php');
+?>
+<section class="dashboard-shell"><aside class="dashboard-sidebar"><h3>Admin control</h3><nav class="dashboard-nav"><a href="<?=e(base_url('admin/dashboard.php'))?>">Overview</a><a href="<?=e(base_url('search.php'))?>">All reports</a><a class="active" href="<?=e(base_url('admin/qr.php'))?>">QR code</a><a href="<?=e(base_url('logout.php'))?>">Logout</a></nav></aside><div class="dashboard-content"><div class="page-heading"><span class="eyebrow" style="color:var(--dusty-coral)">Campus access</span><h1>Permanent QR code</h1><p>Replace this URL with the public InfinityFree domain before printing.</p></div><div class="form-panel" style="text-align:center"><img src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&amp;data=<?=urlencode($url)?>" alt="FIND IT campus QR code" style="margin:0 auto 20px"><div class="field" style="max-width:600px;margin-inline:auto;text-align:left"><label for="qr-url">Website URL</label><input id="qr-url" value="<?=e($url)?>" readonly></div><a class="btn btn-primary" href="https://api.qrserver.com/v1/create-qr-code/?size=1200x1200&amp;data=<?=urlencode($url)?>" download>Download QR code</a></div></div></section>
+<?php require_once __DIR__.'/../includes/footer.php';?>
